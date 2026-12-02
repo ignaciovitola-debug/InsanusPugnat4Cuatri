@@ -50,6 +50,13 @@ namespace GladiusAI
         [Tooltip("Cuanto se corre el lugar de aparicion de cada punto (X costados, Z fondo).")]
         [SerializeField] private Vector2 spawnJitter = new Vector2(1.5f, 1.5f);
 
+        [Header("Rivales monstruo (Arena del Jefe Final)")]
+        [Tooltip("Grupo de monstruos de GladiatorSkins (ej. \"Minotauro\"): se pelea 1 vs 1 contra uno de ese grupo " +
+                 "al azar. Vacio = rivales gladiadores, como siempre.")]
+        [SerializeField] private string grupoMonstruos;
+
+        private bool soloMonstruos => !string.IsNullOrEmpty(grupoMonstruos);
+
         [Header("Oleadas secuenciales (opcional, Nivel 1)")]
         [Tooltip("Si tiene elementos, los enemigos salen uno tras otro con estas stats.")]
         [SerializeField] private EnemyWave[] waves;
@@ -144,7 +151,9 @@ namespace GladiusAI
         // Arma una oleada por rival: arquetipo al azar y stats que decide la dificultad (Strategy).
         private void BuildWavesFromContract(CombatContract contract)
         {
-            waves = new EnemyWave[contract.enemyCount];
+            // Contra los monstruos siempre es un solo rival.
+            int enemyCount = soloMonstruos ? 1 : contract.enemyCount;
+            waves = new EnemyWave[enemyCount];
             EnemyArchetype previous = null;
 
             for (int i = 0; i < waves.Length; i++)
@@ -153,7 +162,7 @@ namespace GladiusAI
                 previous = archetype;
 
                 var stats = contract.difficulty.Scale(archetype.BaseStats, contract.levelMultiplier);
-                string title = contract.enemyCount == 1 ? contract.difficulty.DisplayName : $"Rival {i + 1} de {contract.enemyCount}";
+                string title = enemyCount == 1 ? contract.Title : $"Rival {i + 1} de {enemyCount}";
 
                 waves[i] = new EnemyWave
                 {
@@ -185,8 +194,11 @@ namespace GladiusAI
         }
 
         // El aspecto sale del arquetipo; si es igual al del jugador o no tiene, se sortea otro.
-        private static int ChooseEnemySkin(EnemyWave wave)
+        // En la arena de los monstruos se sortea entre ellos.
+        private int ChooseEnemySkin(EnemyWave wave)
         {
+            if (soloMonstruos) return GladiatorSkins.RandomMonsterIndex(grupoMonstruos);
+
             int playerSkin = GladiatorRoster.GetSelected().skin;
             bool usable = wave.archetype != null && wave.archetype.SkinIndex >= 0 && wave.archetype.SkinIndex != playerSkin;
             return usable ? wave.archetype.SkinIndex : GladiatorSkins.RandomIndex(playerSkin);
@@ -202,8 +214,10 @@ namespace GladiusAI
                 player.ApplySkin(selected.skin);
             }
 
+            int enemySkin = soloMonstruos ? GladiatorSkins.RandomMonsterIndex(grupoMonstruos) : GladiatorSkins.RandomIndex(selected.skin);
             enemy = enemyPool.Get(spawnPicker.Pick(enemySpawnPoint), Quaternion.identity);
-            enemy?.ApplySkin(GladiatorSkins.RandomIndex(selected.skin));
+            enemy?.ApplySkin(enemySkin);
+            ApplyMonsterStats(enemy, enemySkin);
 
             if (player != null && enemy != null)
             {
@@ -211,7 +225,8 @@ namespace GladiusAI
                 enemy.SetTarget(player.transform);
             }
 
-            if (enemySpawnPoint2 != null)
+            // Contra un monstruo es 1 vs 1: no hay segundo rival.
+            if (enemySpawnPoint2 != null && !soloMonstruos)
             {
                 enemy2 = enemyPool.Get(spawnPicker.Pick(enemySpawnPoint2), Quaternion.identity);
                 enemy2?.ApplySkin(GladiatorSkins.RandomIndex(selected.skin));
@@ -226,13 +241,37 @@ namespace GladiusAI
             player?.SetCombatEnabled(false);
             enemy?.SetCombatEnabled(false);
 
-            AnnounceCombatants(selected.label, "Rival");
+            AnnounceCombatants(selected.label, GladiatorSkins.MonsterName(enemySkin) ?? "Rival");
             StartCoroutine(RunCountdown(activateCombatAfter: true));
         }
 
         // Avisa quienes pelean para que se dibujen las barras de vida.
         private void AnnounceCombatants(string playerName, string enemyName)
             => EventManager.Raise(new CombatantsChangedEvent(player, enemy, enemy2, playerName, enemyName));
+
+        // Los monstruos traen su propia vida y dano (GladiatorSkins), que suben con el nivel del gladiador
+        // igual que los rivales de los contratos. Si el rival es un gladiador comun, no cambia nada.
+        // Tambien le pone su poder especial (o se lo apaga si este rival no es un monstruo).
+        private void ApplyMonsterStats(GladiatorNPC monster, int skinIndex)
+        {
+            if (monster == null) return;
+
+            var power = GladiatorSkins.GetMonsterPower(skinIndex, out float powerInterval);
+            MonsterPowers.Attach(monster, player, power, powerInterval);
+
+            if (!GladiatorSkins.TryGetMonsterStats(skinIndex, out var stats)) return;
+            float scale = ProgressionTables.EnemyScaleForLevel(GladiatorRoster.GetSelected().level);
+            monster.ConfigureStats(stats.maxHP * scale, stats.minDamage * scale, stats.maxDamage * scale, stats.attackCooldown);
+        }
+
+        // "Dificil: Mirmillon" + "Minotauro" -> "Dificil: Minotauro".
+        // "Jefe Final: Minotauro: Mirmillon" + "Minotauro Salvaje" -> "Jefe Final: Minotauro Salvaje".
+        private static string WithEnemyName(string label, string enemyName)
+        {
+            if (string.IsNullOrEmpty(label)) return enemyName;
+            int colon = label.IndexOf(':');
+            return colon >= 0 ? label.Substring(0, colon + 1) + " " + enemyName : enemyName;
+        }
 
         // "Rival 1 de 2: Mirmillon" -> "Mirmillon" (el nombre largo no entra al lado de la barra).
         private static string ShortName(string label)
@@ -317,6 +356,11 @@ namespace GladiusAI
 
             if (won && grantsGladiatorUnlock)
                 GladiatorRoster.UnlockNext();
+
+            // Los contratos dificiles ganados cuentan para poder entrar al Jefe Final.
+            var contract = CombatSetup.Current;
+            if (won && contractMode && contract != null && !contract.isBoss && contract.difficulty is HardDifficulty)
+                GladiatorRoster.AddHardContractWin();
 
             // El premio del contrato ya viene con el multiplicador remoto; el de la arena fija se lo aplica acá.
             int fixedReward = Mathf.RoundToInt(victoryReward * RemoteTuning.RewardMultiplier);
@@ -419,10 +463,16 @@ namespace GladiusAI
                         player.FullyHeal();
                 }
 
+                int enemySkin = ChooseEnemySkin(wave);
+                string monster = GladiatorSkins.MonsterName(enemySkin);
+                if (monster != null)
+                    wave.label = WithEnemyName(wave.label, monster);
+
                 enemy = enemyPool.Get(spawnPicker.Pick(enemySpawnPoint), Quaternion.identity);
-                enemy?.ApplySkin(ChooseEnemySkin(wave));
+                enemy?.ApplySkin(enemySkin);
                 enemy?.SetCombatEnabled(false);
                 enemy?.ApplyArchetype(wave.archetype, new CombatStats(wave.maxHP, wave.minDamage, wave.maxDamage, wave.attackCooldown));
+                ApplyMonsterStats(enemy, enemySkin);
                 enemy?.SetInvulnerable(wave.invulnerable);
 
                 if (player != null && enemy != null)

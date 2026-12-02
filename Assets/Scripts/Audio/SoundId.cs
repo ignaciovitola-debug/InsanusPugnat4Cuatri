@@ -1,7 +1,6 @@
 namespace GladiusAI
 {
-    // Lista de todos los sonidos del juego, por nombre. La SoundLibrary decide qué clip suena.
-    // Los valores tienen número fijo: los sonidos nuevos van siempre al final.
+    // Lista de todos los sonidos del juego, por nombre. 
     public enum SoundId
     {
         None = 0,

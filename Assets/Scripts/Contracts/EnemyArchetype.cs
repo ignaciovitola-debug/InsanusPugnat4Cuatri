@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace GladiusAI
 {
-    // Flyweight: los datos que comparten todos los rivales del mismo tipo (un solo asset en memoria).
+    //Los datos que comparten todos los rivales del mismo tipo (un solo asset en memoria).
     // Lo propio de cada rival (vida actual, posicion) queda en su GladiatorNPC.
     [CreateAssetMenu(fileName = "NewArchetype", menuName = "Insanus Pugnat/Enemy Archetype")]
     public class EnemyArchetype : ScriptableObject

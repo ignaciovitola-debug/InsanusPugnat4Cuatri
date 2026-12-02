@@ -31,6 +31,21 @@ MonoBehaviour:
     displayName: Catacumbas
   - scene: ArenaZona_Patio
     displayName: Patio
+  bosses:
+  - title: 'Jefe Final: Minotauro'
+    zone:
+      scene: Arena_JefeFinal
+      displayName: Arena del Jefe
+    reward: 250
+    hardContractsRequired: 10
+    minHP: 300
+  - title: 'Jefe Final: Gorgona'
+    zone:
+      scene: Arena_Gorgona
+      displayName: Arena de la Gorgona
+    reward: 320
+    hardContractsRequired: 12
+    minHP: 350
   trainingTiers:
   - minutes: 5
     bonusHP: 5
@@ -63,30 +78,6 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 20
       value: 2
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  trainingBonusByLevel:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 20
-      value: 0.4
       inSlope: 0
       outSlope: 0
       tangentMode: 0

@@ -1,6 +1,6 @@
 namespace GladiusAI
 {
-    // Selector (OR): evalúa a sus hijos en orden y devuelve apenas uno tenga éxito.
+    // evalúa a sus hijos en orden y devuelve apenas uno tenga éxito.
     // Ejemplo: Atacar (si puedo) > Perseguir (si lo veo) > Patrullar.
     public class Selector : Node
     {
@@ -23,7 +23,7 @@ namespace GladiusAI
         }
     }
 
-    // Sequence (AND): evalúa a sus hijos en orden y devuelve apenas uno falle.
+    // evalúa a sus hijos en orden y devuelve apenas uno falle.
     // Sirve para una cadena de pasos que se tienen que cumplir todos.
     public class Sequence : Node
     {

@@ -37,7 +37,6 @@ namespace GladiusAI
         {
             if (!animate || frames.Length < 2) return;
 
-            // Ida y vuelta (0,1,2,3,2,1,0...) para que el vaivén sea suave y no salte del último al primero.
             time += Time.deltaTime * speed;
             int cycle = frames.Length * 2 - 2;
             int step = (int)time % cycle;

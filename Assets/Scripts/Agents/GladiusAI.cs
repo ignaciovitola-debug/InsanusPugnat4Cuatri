@@ -21,9 +21,18 @@ namespace GladiusAI
         // Espera restante (0..1) antes de poder dar otra orden de Atacar/Defender.
         public float OrderCooldownRatio => owner != null ? owner.OrderCooldownRatio : 0f;
 
-        public void RequestAttack() => CurrentIntent = PlayerIntent.Attack;
-        public void RequestDefend() => CurrentIntent = PlayerIntent.Defend;
-        public void RequestSurrender() => CurrentIntent = PlayerIntent.Surrender;
+        // Avisa cada vez que se toca un boton de orden (lo usa la petrificacion para contar los "Defiendete").
+        public event System.Action<PlayerIntent> IntentRequested;
+
+        public void RequestAttack() => Request(PlayerIntent.Attack);
+        public void RequestDefend() => Request(PlayerIntent.Defend);
+        public void RequestSurrender() => Request(PlayerIntent.Surrender);
+
+        private void Request(PlayerIntent intent)
+        {
+            CurrentIntent = intent;
+            IntentRequested?.Invoke(intent);
+        }
 
         // Tira el dado según el peso configurado.
         public bool RollFor(PlayerIntent intent)

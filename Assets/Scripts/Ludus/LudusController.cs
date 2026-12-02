@@ -167,6 +167,14 @@ namespace GladiusAI
         {
             RebuildContractRows();
             combatsPanel.SetActive(true);
+
+            // La lista tiene scroll (los jefes quedan abajo): siempre se abre mostrando las primeras filas.
+            var scroll = contractContent.GetComponentInParent<UnityEngine.UI.ScrollRect>();
+            if (scroll != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                scroll.verticalNormalizedPosition = 1f;
+            }
         }
 
         public void HideCombats() => combatsPanel.SetActive(false);
@@ -181,12 +189,25 @@ namespace GladiusAI
                     Destroy(child.gameObject);
             }
 
-            foreach (var contract in ContractFactory.CreateAll(GladiatorRoster.Slots[selectedIndex].level))
+            int level = GladiatorRoster.Slots[selectedIndex].level;
+            foreach (var contract in ContractFactory.CreateAll(level))
+                AddContractRow(contract);
+
+            // Al final, los Jefes Finales: siempre se ven, pero solo se puede entrar si se cumplen sus requisitos.
+            foreach (var boss in EconomyConfig.Instance.bosses)
             {
-                var row = Instantiate(contractRowTemplate, contractContent);
-                row.gameObject.SetActive(true);
-                row.Setup(contract, StartContract);
+                var bossRow = AddContractRow(ContractFactory.CreateBoss(boss, level));
+                if (!BossRequirements.AreMet(boss, selectedIndex, out string missing))
+                    bossRow.SetLocked(missing);
             }
+        }
+
+        private ContractRow AddContractRow(CombatContract contract)
+        {
+            var row = Instantiate(contractRowTemplate, contractContent);
+            row.gameObject.SetActive(true);
+            row.Setup(contract, StartContract);
+            return row;
         }
 
         private void StartContract(CombatContract contract)

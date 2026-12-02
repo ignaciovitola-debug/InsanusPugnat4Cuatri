@@ -4,7 +4,6 @@ namespace GladiusAI
 {
     // Las manchas de sangre de cada arena. Se acumulan combate tras combate (y entre partidas: van en el
     // archivo de guardado), así cada arena se ve más sangrienta cuanto más se pelea en ella.
-    // Estática para sobrevivir al cambio de escena. Originador del Memento, como GladiatorRoster.
     public static class BloodRegistry
     {
         // Tope por arena: al pasarlo se borra la mancha más vieja. Así el piso se ve lleno de sangre

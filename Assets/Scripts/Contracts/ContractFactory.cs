@@ -6,6 +6,24 @@ namespace GladiusAI
     // Arma los combates que se ofrecen en la Ludus: uno por cada dificultad.
     public static class ContractFactory
     {
+        // El combate contra un jefe: un solo rival (minotauro o gorgona) con su propia vida y dano.
+        // La dificultad solo se usa como base; CombatStarter le pone al monstruo sus stats.
+        public static CombatContract CreateBoss(EconomyConfig.BossFight boss, int playerLevel)
+        {
+            var difficulties = EconomyConfig.Instance.difficulties;
+            return new CombatContract
+            {
+                difficulty = difficulties.Length > 0 ? difficulties[difficulties.Length - 1] : null,
+                zoneScene = boss.zone.scene,
+                zoneName = boss.zone.displayName,
+                enemyCount = 1,
+                reward = Mathf.RoundToInt(boss.reward * RemoteTuning.RewardMultiplier),
+                levelMultiplier = ProgressionTables.EnemyScaleForLevel(playerLevel),
+                title = boss.title,
+                isBoss = true,
+            };
+        }
+
         // playerLevel es el nivel del gladiador elegido; sube la fuerza de los rivales.
         public static List<CombatContract> CreateAll(int playerLevel)
         {

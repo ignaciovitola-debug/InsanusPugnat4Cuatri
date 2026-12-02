@@ -5774,13 +5774,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   modo: 0
+  personas:
+  - brazosAbajo: {fileID: 4810579306874208245, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -6629535740779816064, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -5423365138669549457, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -7985140219858715155, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 6612529131178535048, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -5612494898876841198, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 6833128692077366163, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -5758668386053797784, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 2644756996080543673, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: 7153380044061347691, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 681148769589276595, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -757541176164732291, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 1261745318424435188, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -3429782910455808715, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -3319464293680342348, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: 8566185327914336434, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -7437528459171260287, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: 1130905788399536165, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -4290469065539417666, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -4817091132797467553, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 9168083593409246218, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: 1233200416127179471, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -1021852442847252338, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -3631157277106120001, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -1435303172868467703, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -2307919767001101063, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 4009905166556342003, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: 6563000392595927228, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: -7619837043440280381, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -2738277658348531870, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+  - brazosAbajo: {fileID: 7531556075684429379, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
+    brazosArriba: {fileID: -2833166270237055617, guid: f860c6bb1e39b5b4685fbf12d6f30e4f, type: 3}
   tinte: {r: 0.58, g: 0.58, b: 0.62, a: 1}
   width: 22.56
   rows: 3
   rowDepth: 0.3
   rowRise: 0.07
   peoplePerRow: 52
-  pixelSize: 0.03
   backRowShade: 0.75
   seed: 7
   sortingOrder: -20

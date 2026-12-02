@@ -18,12 +18,16 @@ namespace GladiusAI
         public readonly GladiatorNPC victim;
         public readonly UnityEngine.Vector3 attackerPosition;
         public readonly bool killingBlow;
+        // Quien pego (null si no fue un golpe de otro gladiador, ej. el veneno).
+        public readonly GladiatorNPC attacker;
 
-        public GladiatorHitEvent(GladiatorNPC victim, UnityEngine.Vector3 attackerPosition, bool killingBlow)
+        public GladiatorHitEvent(GladiatorNPC victim, UnityEngine.Vector3 attackerPosition, bool killingBlow,
+            GladiatorNPC attacker = null)
         {
             this.victim = victim;
             this.attackerPosition = attackerPosition;
             this.killingBlow = killingBlow;
+            this.attacker = attacker;
         }
     }
 

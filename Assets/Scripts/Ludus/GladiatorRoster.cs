@@ -21,6 +21,7 @@ namespace GladiusAI
         private static List<GladiatorRosterEntry> slots = BuildDefaultRoster();
         private static int tutorialVersion;
         private static bool arenaTutorialDone;
+        private static int hardContractsWon;
 
         // Solo lectura: los cambios pasan por los metodos de abajo, que guardan solos.
         public static IReadOnlyList<GladiatorRosterEntry> Slots => slots;
@@ -36,6 +37,15 @@ namespace GladiusAI
                 tutorialVersion = value;
                 EventManager.Raise(new SaveRequestedEvent());
             }
+        }
+
+        // Contratos dificiles ganados en toda la partida (requisito del Jefe Final).
+        public static int HardContractsWon => hardContractsWon;
+
+        public static void AddHardContractWin()
+        {
+            hardContractsWon++;
+            EventManager.Raise(new SaveRequestedEvent());
         }
 
         // True cuando ya se completo el tutorial de la Arena 1: "Jugar" pasa a ir directo a la Ludus.
@@ -125,6 +135,7 @@ namespace GladiusAI
                 slots = new List<GladiatorRosterEntry>(slots),
                 tutorialVersion = tutorialVersion,
                 arenaTutorialDone = arenaTutorialDone,
+                hardContractsWon = hardContractsWon,
             };
         }
 
@@ -137,6 +148,7 @@ namespace GladiusAI
                     slots[i] = WithRepairedBase(slots[i], i);
             tutorialVersion = memento.tutorialVersion;
             arenaTutorialDone = memento.arenaTutorialDone;
+            hardContractsWon = memento.hardContractsWon;
             SelectedIndex = 0;
         }
 
@@ -145,6 +157,7 @@ namespace GladiusAI
             slots = BuildDefaultRoster();
             tutorialVersion = 0;
             arenaTutorialDone = false;
+            hardContractsWon = 0;
             SelectedIndex = 0;
         }
 

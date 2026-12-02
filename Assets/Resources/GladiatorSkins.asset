@@ -19,3 +19,40 @@ MonoBehaviour:
   - {fileID: 22100000, guid: d3df24fa94af12047a8d82855d3d6853, type: 2}
   - {fileID: 22100000, guid: 8499a0bfe842ad54692d1b1c745ae4cc, type: 2}
   - {fileID: 22100000, guid: bfa86db209e5e6a479aad99d8b7716ca, type: 2}
+  monsters:
+  - name: Minotauro
+    group: Minotauro
+    controller: {fileID: 22100000, guid: 1de164e106e3f6c4ca9a65c08d90bfb9, type: 2}
+    maxHP: 240
+    minDamage: 24
+    maxDamage: 38
+    attackCooldown: 1.2
+    power: 0
+    powerInterval: 0
+  - name: Minotauro Salvaje
+    group: Minotauro
+    controller: {fileID: 22100000, guid: d17dda86808c5754fa8caf0191e9fbad, type: 2}
+    maxHP: 220
+    minDamage: 28
+    maxDamage: 42
+    attackCooldown: 1.3
+    power: 0
+    powerInterval: 0
+  - name: Gorgona
+    group: Gorgona
+    controller: {fileID: 22100000, guid: f7850953ece42b04a936ae7d6bebd8fb, type: 2}
+    maxHP: 320
+    minDamage: 16
+    maxDamage: 26
+    attackCooldown: 0.9
+    power: 1
+    powerInterval: 13
+  - name: Gorgona Venenosa
+    group: Gorgona
+    controller: {fileID: 22100000, guid: 07688d038e8b07b4c843af7c8bf5d4ee, type: 2}
+    maxHP: 300
+    minDamage: 18
+    maxDamage: 28
+    attackCooldown: 0.95
+    power: 2
+    powerInterval: 13

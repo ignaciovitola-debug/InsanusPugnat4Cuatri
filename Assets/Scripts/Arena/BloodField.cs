@@ -15,7 +15,7 @@ namespace GladiusAI
         private const string SpritesPath = "Effects/Sangre";
         private const string MaterialPath = "Effects/SangreMat";
         private const int SortingOrder = -10;          // debajo de las sombras (-1) y de los gladiadores (0)
-        private const float AboveFloor = 0.01f;        // un pelito arriba del piso para que no parpadee
+        private const float AboveFloor = 0.01f;        
 
         private readonly string scene;
         private readonly Transform root;

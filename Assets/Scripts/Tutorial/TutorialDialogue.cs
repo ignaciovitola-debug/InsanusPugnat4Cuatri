@@ -146,7 +146,7 @@ namespace GladiusAI
                 ApplyWordFade(t);
                 yield return null;
             }
-            ApplyWordFade(float.MaxValue); // todo visible
+            ApplyWordFade(float.MaxValue); 
         }
 
         // Calcula a qué palabra pertenece cada letra. TMP nos da dónde empieza cada palabra; los signos
@@ -155,7 +155,7 @@ namespace GladiusAI
         {
             var info = lineText.textInfo;
             if (wordOfCharacter.Length < info.characterCount)
-                wordOfCharacter = new int[info.characterCount]; // solo crece si el mensaje es más largo
+                wordOfCharacter = new int[info.characterCount]; 
 
             int word = 0;
             for (int i = 0; i < info.characterCount; i++)
@@ -175,7 +175,7 @@ namespace GladiusAI
             for (int i = 0; i < info.characterCount; i++)
             {
                 var character = info.characterInfo[i];
-                if (!character.isVisible) continue; // los espacios no tienen vértices
+                if (!character.isVisible) continue; 
 
                 float start = wordOfCharacter[i] * secondsPerWord;
                 float progress = Mathf.Clamp01((elapsed - start) / wordFadeSeconds);
@@ -186,11 +186,9 @@ namespace GladiusAI
                     colors[character.vertexIndex + v].a = alpha;
             }
 
-            // Solo subimos los colores a la placa de video, no la malla entera.
+           
             lineText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
         }
-
-        //  Resaltado de botones
 
         // Resalta el botón que el jugador tiene que tocar para seguir (o ninguno con None).
         // Lo usa CombatStarter fuera del diálogo: acá el botón se puede tocar normalmente.
@@ -246,7 +244,7 @@ namespace GladiusAI
             highlightedButtons.Clear();
         }
 
-        // Llena "result" con los botones que corresponden a ese resaltado (orden: Atacá, Defiéndete, Ríndete).
+       
         private void CollectButtons(DialogueHighlight highlight, List<RectTransform> result)
         {
             switch (highlight)
@@ -286,7 +284,7 @@ namespace GladiusAI
             return index < orderButtons.Length ? orderButtons[index] : null;
         }
 
-        //  Utilidades
+       
 
         private RectTransform ContinueHintRect => (RectTransform)continueHint.transform;
 

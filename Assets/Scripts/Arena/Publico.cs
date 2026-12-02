@@ -4,12 +4,10 @@ using UnityEngine;
 namespace GladiusAI
 {
     // Público de fondo: una multitud de personitas pixel art que se balancean, saltan y levantan los brazos.
-    // No usa ningún sprite del proyecto: los dibujos se generan por código al arrancar (16 personas distintas,
-    // cada una con brazos abajo y brazos arriba) en una sola textura chica, así todo el público comparte
-    // material y Unity lo dibuja junto (barato en el celular).
-    //
-    // Se pone detrás de una empalizada o muro: la parte de abajo queda tapada y asoman cabezas y hombros.
-    // Si hay combate, se entusiasma con cada golpe y festeja al terminar.
+    // Los dibujos salen de la lista "Personas" (sprites de Art/Personajes/Publico/Publico.png):
+    // cada persona tiene un sprite con brazos abajo y otro con brazos arriba.
+    // Para cambiar cómo se ven, se edita el PNG; para sumar o sacar personas, se edita la lista.
+
     public class Publico : MonoBehaviour
     {
         public enum Modo
@@ -20,6 +18,15 @@ namespace GladiusAI
 
         [Tooltip("Tribuna = festejan el combate. Pueblo = gente que pasa caminando.")]
         [SerializeField] private Modo modo = Modo.Tribuna;
+        [System.Serializable]
+        public class Pose
+        {
+            public Sprite brazosAbajo;
+            public Sprite brazosArriba;
+        }
+
+        [Tooltip("Las personas que pueden aparecer. Cada una: brazos abajo y brazos arriba.")]
+        [SerializeField] private Pose[] personas;
         [Tooltip("Color que multiplica a toda la gente (más oscuro = más metida en el fondo).")]
         [SerializeField] private Color tinte = Color.white;
 
@@ -34,8 +41,6 @@ namespace GladiusAI
         [SerializeField] private int peoplePerRow = 38;
 
         [Header("Aspecto")]
-        [Tooltip("Tamaño de cada píxel en el mundo. 0,03 = mismo tamaño de píxel que los gladiadores.")]
-        [SerializeField] private float pixelSize = 0.03f;
         [Tooltip("Las filas de atrás se oscurecen un poco para dar profundidad.")]
         [SerializeField] private float backRowShade = 0.75f;
         [SerializeField] private int seed = 7;
@@ -48,8 +53,6 @@ namespace GladiusAI
         [Range(0f, 1f)] [SerializeField] private float baseExcitement = 0.25f;
         [Tooltip("Cuánto se calma por segundo después de un festejo.")]
         [SerializeField] private float calmDownPerSecond = 0.25f;
-
-        private const int CellW = 18, CellH = 24, Variants = 16;
 
         private class Person
         {
@@ -69,16 +72,20 @@ namespace GladiusAI
         }
 
         private readonly List<Person> people = new List<Person>();
-        private Sprite[] armsDown;
-        private Sprite[] armsUp;
         private float excitement;
 
         private void Awake()
         {
             excitement = baseExcitement;
-            BuildSprites();
+            if (personas == null || personas.Length == 0)
+            {
+                Debug.LogWarning($"[Publico] {name}: la lista de personas está vacía.", this);
+                return;
+            }
             BuildCrowd();
         }
+
+        private Sprite SpriteOf(Person p) => p.armsUp ? personas[p.variant].brazosArriba : personas[p.variant].brazosAbajo;
 
         private void OnEnable()
         {
@@ -127,7 +134,7 @@ namespace GladiusAI
 
                     // Muy de vez en cuando alguien estira los brazos o saluda a otro.
                     p.armsUp = !walking && Random.value < 0.15f;
-                    p.renderer.sprite = p.armsUp ? armsUp[p.variant] : armsDown[p.variant];
+                    p.renderer.sprite = SpriteOf(p);
                 }
 
                 if (walking)
@@ -161,14 +168,11 @@ namespace GladiusAI
                 {
                     // Con más entusiasmo, más gente con los brazos arriba y por más tiempo.
                     p.armsUp = Random.value < Mathf.Lerp(0.1f, 0.85f, excitement);
-                    p.renderer.sprite = p.armsUp ? armsUp[p.variant] : armsDown[p.variant];
+                    p.renderer.sprite = SpriteOf(p);
                     p.nextArmChange = t + Random.Range(0.55f, 1.8f);
                 }
             }
         }
-
-        // ---------- armado ----------
-
         private void BuildCrowd()
         {
             var material = Resources.Load<Material>("Effects/PublicoMat");
@@ -191,8 +195,8 @@ namespace GladiusAI
                     go.transform.localPosition = new Vector3(x, y, z);
 
                     var sr = go.AddComponent<SpriteRenderer>();
-                    int variant = random.Next(Variants);
-                    sr.sprite = armsDown[variant];
+                    int variant = random.Next(personas.Length);
+                    sr.sprite = personas[variant].brazosAbajo;
                     sr.flipX = random.Next(2) == 0;
                     sr.color = new Color(tinte.r * shade, tinte.g * shade, tinte.b * shade, tinte.a);
                     if (material != null) sr.sharedMaterial = material;
@@ -216,114 +220,13 @@ namespace GladiusAI
             }
         }
 
-        // Dibuja las 16 personas (brazos abajo y brazos arriba) en una textura de 8x4 celdas de 18x24 píxeles.
-        private void BuildSprites()
-        {
-            var skins = new[] { C(0xF1C9A5), C(0xD9A37A), C(0xB07A52), C(0x7A4E32), C(0x5A3A24) };
-            var tunics = new[] { C(0xE8E2D0), C(0xA8322D), C(0xC9A04A), C(0x3F5F8C), C(0x5E7A3A), C(0x7A5232), C(0x6B3F7A), C(0x8A8A8A), C(0xD07A3A) };
-            var hairs = new[] { C(0x1E1612), C(0x4A2E1A), C(0x8A6A3A), C(0xB8B0A0), C(0x2A1E14) };
-            var outline = C(0x1A120C);
-
-            int texW = CellW * 8, texH = CellH * 4;
-            var pixels = new Color32[texW * texH];
-            var random = new System.Random(seed * 31 + 1);
-            armsDown = new Sprite[Variants];
-            armsUp = new Sprite[Variants];
-
-            var tex = new Texture2D(texW, texH, TextureFormat.RGBA32, false)
-            {
-                filterMode = FilterMode.Point,
-                wrapMode = TextureWrapMode.Clamp,
-                name = "Publico (generado)",
-            };
-
-            for (int v = 0; v < Variants; v++)
-            {
-                var skin = skins[random.Next(skins.Length)];
-                var tunic = tunics[random.Next(tunics.Length)];
-                var hair = hairs[random.Next(hairs.Length)];
-                bool bald = random.Next(6) == 0;
-                bool hood = !bald && random.Next(7) == 0;   // algunos con capucha/pañuelo del color de la túnica
-
-                for (int frame = 0; frame < 2; frame++)
-                {
-                    int cell = v * 2 + frame;
-                    int ox = (cell % 8) * CellW, oy = (cell / 8) * CellH;
-                    var grid = new Color32?[CellW, CellH];
-
-                    // Torso (de 0 a 11), con hombros redondeados.
-                    for (int y = 0; y <= 11; y++)
-                        for (int x = 4; x <= 13; x++)
-                            if (!(y == 11 && (x == 4 || x == 13))) grid[x, y] = tunic;
-                    // Cuello y cabeza.
-                    grid[8, 12] = skin; grid[9, 12] = skin;
-                    for (int y = 13; y <= 19; y++)
-                        for (int x = 6; x <= 11; x++)
-                            if (!((y == 13 || y == 19) && (x == 6 || x == 11))) grid[x, y] = skin;
-                    // Pelo / capucha.
-                    if (hood)
-                    {
-                        for (int y = 16; y <= 20; y++) for (int x = 5; x <= 12; x++) if (y >= 19 || x <= 6 || x >= 11) grid[x, y] = tunic;
-                    }
-                    else if (!bald)
-                    {
-                        for (int x = 6; x <= 11; x++) { grid[x, 19] = hair; grid[x, 18] = hair; }
-                        grid[6, 17] = hair; grid[11, 17] = hair;
-                    }
-                    // Ojos.
-                    grid[7, 16] = outline; grid[10, 16] = outline;
-
-                    // Brazos: abajo a los costados, o arriba festejando.
-                    if (frame == 0)
-                    {
-                        for (int y = 2; y <= 10; y++) { grid[3, y] = skin; grid[14, y] = skin; }
-                    }
-                    else
-                    {
-                        for (int y = 10; y <= 22; y++) { grid[3, y] = skin; grid[14, y] = skin; }
-                        grid[2, 22] = skin; grid[15, 22] = skin;   // manos abiertas
-                    }
-
-                    // Contorno oscuro de 1 píxel, como el pixel art de los gladiadores.
-                    for (int x = 0; x < CellW; x++)
-                        for (int y = 0; y < CellH; y++)
-                        {
-                            Color32 c;
-                            if (grid[x, y].HasValue) c = grid[x, y].Value;
-                            else if (Touches(grid, x, y)) c = outline;
-                            else c = new Color32(0, 0, 0, 0);
-                            pixels[(oy + y) * texW + ox + x] = c;
-                        }
-
-                    var sprite = Sprite.Create(tex, new Rect(ox, oy, CellW, CellH), new Vector2(0.5f, 0f), 1f / pixelSize, 0, SpriteMeshType.FullRect);
-                    if (frame == 0) armsDown[v] = sprite; else armsUp[v] = sprite;
-                }
-            }
-
-            tex.SetPixels32(pixels);
-            tex.Apply(false, true);
-        }
-
-        private static bool Touches(Color32?[,] grid, int x, int y)
-        {
-            for (int dx = -1; dx <= 1; dx++)
-                for (int dy = -1; dy <= 1; dy++)
-                {
-                    if (Mathf.Abs(dx) + Mathf.Abs(dy) != 1) continue;
-                    int nx = x + dx, ny = y + dy;
-                    if (nx >= 0 && ny >= 0 && nx < grid.GetLength(0) && ny < grid.GetLength(1) && grid[nx, ny].HasValue) return true;
-                }
-            return false;
-        }
-
-        private static Color32 C(int hex) => new Color32((byte)(hex >> 16), (byte)(hex >> 8), (byte)hex, 255);
-
         // En el editor se ve una caja con el lugar que ocupa el público.
         private void OnDrawGizmos()
         {
             Gizmos.color = new Color(1f, 0.6f, 0.2f, 0.8f);
             Gizmos.matrix = transform.localToWorldMatrix;
-            float h = CellH * pixelSize + (rows - 1) * rowRise;
+            float alto = personas != null && personas.Length > 0 && personas[0].brazosAbajo != null ? personas[0].brazosAbajo.bounds.size.y : 0.72f;
+            float h = alto + (rows - 1) * rowRise;
             float d = Mathf.Max(0.1f, (rows - 1) * rowDepth);
             Gizmos.DrawWireCube(new Vector3(0f, h / 2f, d / 2f), new Vector3(width, h, d));
         }

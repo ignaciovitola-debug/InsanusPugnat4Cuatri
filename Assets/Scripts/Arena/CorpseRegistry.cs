@@ -5,7 +5,7 @@ namespace GladiusAI
 {
     // Los cuerpos que quedan en cada arena entre un combate y otro (y entre partidas: se guarda en el archivo).
     // Cada arena cuenta sus combates: los cuerpos se acumulan durante 3 combates y al arrancar el siguiente
-    // la arena se limpia (los esclavos se los llevan). Estática para sobrevivir al cambio de escena.
+    // la arena se limpia. Estática para sobrevivir al cambio de escena.
     // Originador del Memento, como GladiatorRoster.
     public static class CorpseRegistry
     {

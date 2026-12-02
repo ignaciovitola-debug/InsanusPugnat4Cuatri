@@ -79,6 +79,15 @@ namespace GladiusAI
         public bool HasSurrendered { get; private set; }
         public float OrderCooldownRatio => combat != null ? combat.OrderCooldownRatio : 0f;
         public float CorpseLifetime => corpseLifetime;
+        public bool CombatEnabled => combatEnabled;
+
+        // Ralentizado por un poder (1 = normal). Frena el paso, los ataques y la animacion.
+        public float SlowMultiplier { get; set; } = 1f;
+
+        // Hecho piedra: no camina ni ataca (sigue recibiendo golpes). Lo pone y lo saca la petrificacion.
+        public bool Frozen { get; set; }
+
+        public PlayerIntentController IntentController => intentController;
         public EnemyArchetype Archetype => archetype;
 
         // Aspecto puesto con ApplySkin (-1 = el que trae el prefab). Lo usa CorpseField para dibujar el cuerpo.
@@ -189,6 +198,8 @@ namespace GladiusAI
             invulnerable = false;
             archetype = null;
             guardLevel = 0;
+            SlowMultiplier = 1f;
+            Frozen = false;
             ShowFrenzyTint(false);
             lastAction = null;
             FullyHeal();
@@ -269,7 +280,9 @@ namespace GladiusAI
             if (!IsDead)
             {
                 combat.Tick(Time.deltaTime);
-                movement.SpeedMultiplier = combat.IsFrenzied ? frenzyMoveMultiplier : 1f;
+                movement.SpeedMultiplier = (combat.IsFrenzied ? frenzyMoveMultiplier : 1f) * SlowMultiplier;
+                combat.SlowMultiplier = SlowMultiplier;
+                if (bodyAnimator != null) bodyAnimator.speed = SlowMultiplier;
                 ShowFrenzyTint(combat.IsFrenzied);
             }
 
@@ -285,7 +298,7 @@ namespace GladiusAI
                 return;
             }
 
-            if (combat.IsStunned)
+            if (combat.IsStunned || Frozen)
             {
                 SetColor(Color.white);
                 movement.Stop();
@@ -506,7 +519,7 @@ namespace GladiusAI
 
             CurrentHP = Mathf.Max(0f, CurrentHP - damage);
             Log($"Recibió {damage} daño de {attackerName}. HP: {CurrentHP}/{maxHP}");
-            EventManager.Raise(new GladiatorHitEvent(this, attackerPosition, IsDead));
+            EventManager.Raise(new GladiatorHitEvent(this, attackerPosition, IsDead, attacker));
 
             if (IsDead)
             {
@@ -518,6 +531,21 @@ namespace GladiusAI
 
             SoundManager.Play(SoundId.SwordHit);
             Flinch(attackerPosition);
+        }
+
+        // Daño de veneno: baja la vida sin empujón ni animación de golpe (no es un espadazo).
+        // El escudo no lo para. Si lo mata, el árbol de comportamiento se encarga de la muerte como siempre.
+        public void TakePoisonDamage(float damage)
+        {
+            if (IsDead || invulnerable) return;
+
+            CurrentHP = Mathf.Max(0f, CurrentHP - damage);
+            ShowFeedback($"-{damage:0}", new Color(0.45f, 1f, 0.35f));
+            if (IsDead)
+            {
+                Log("Murió envenenado.");
+                EventManager.Raise(new GladiatorHitEvent(this, transform.position, true));
+            }
         }
 
         // Reacción a un golpe que no lo mata: empujón, aturdimiento y animación Hurt.

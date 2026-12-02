@@ -51,8 +51,12 @@ namespace GladiusAI
                 frenzyTimer -= deltaTime;
         }
 
-        // Con el bufo activo la espera entre golpes se acorta.
-        public void RegisterAttack() => attackTimer = attackCooldown * (IsFrenzied ? frenzyCooldownMultiplier : 1f);
+        // Velocidad de ataque por efectos externos (1 = normal, 0.5 = la mitad de rapido). La baja la petrificacion.
+        public float SlowMultiplier { get; set; } = 1f;
+
+        // Con el bufo activo la espera entre golpes se acorta; ralentizado se alarga.
+        public void RegisterAttack()
+            => attackTimer = attackCooldown * (IsFrenzied ? frenzyCooldownMultiplier : 1f) / Mathf.Max(0.1f, SlowMultiplier);
         public float RollDamage() => Mathf.Round(Random.Range(minDamage, maxDamage));
 
         public void ApplyStagger() => stunTimer = staggerDuration;

@@ -7,8 +7,7 @@ namespace GladiusAI
 {
     // Dibuja en la arena los cuerpos de combates anteriores y deja un cuerpo nuevo cada vez que alguien cae.
     // Lo crea CombatStarter. El cuerpo es una copia del dibujo del gladiador (sprite + sombra) congelada en
-    // el último cuadro de su animación de muerte, con un charco de sangre debajo. No tiene física ni lógica,
-    // así que no cuesta casi nada.
+    // el último cuadro de su animación de muerte, con un charco de sangre debajo.
     public class CorpseField
     {
         private static readonly int DeadParam = Animator.StringToHash("Dead");

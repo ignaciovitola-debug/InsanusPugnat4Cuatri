@@ -13,7 +13,6 @@ namespace GladiusAI
         // Cuantos rivales hay, uno despues del otro.
         public abstract int EnemyCount { get; }
 
-        // Ajusta los stats de un arquetipo; levelMultiplier sube con el nivel del gladiador.
         public abstract CombatStats Scale(CombatStats baseStats, float levelMultiplier);
 
         // Denarios que paga ganar el combate.

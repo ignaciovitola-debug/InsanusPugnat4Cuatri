@@ -43,6 +43,39 @@ namespace GladiusAI
             new Zone { scene = "ArenaZona_Patio", displayName = "Patio" },
         };
 
+        // Una pelea contra un jefe: su fila en el panel de Combates, la escena y lo que pide para entrar.
+        [System.Serializable]
+        public struct BossFight
+        {
+            [Tooltip("Lo que dice la fila en el panel de Combates.")]
+            public string title;
+            [Tooltip("Escena de la pelea (un monstruo al azar de su grupo, 1 vs 1).")]
+            public Zone zone;
+            [Tooltip("Denarios que paga ganarle al jefe.")]
+            public int reward;
+            [Tooltip("Requisito: contratos dificiles ganados en la partida.")]
+            public int hardContractsRequired;
+            [Tooltip("Requisito: vida maxima del gladiador elegido.")]
+            public float minHP;
+        }
+
+        [Header("Jefes Finales (filas al final del panel de Combates)")]
+        public BossFight[] bosses =
+        {
+            new BossFight
+            {
+                title = "Jefe Final: Minotauro",
+                zone = new Zone { scene = "Arena_JefeFinal", displayName = "Arena del Jefe" },
+                reward = 250, hardContractsRequired = 10, minHP = 300f,
+            },
+            new BossFight
+            {
+                title = "Jefe Final: Gorgona",
+                zone = new Zone { scene = "Arena_Gorgona", displayName = "Arena de la Gorgona" },
+                reward = 320, hardContractsRequired = 12, minHP = 350f,
+            },
+        };
+
         [Header("Entrenamiento")]
         public TrainingTier[] trainingTiers =
         {

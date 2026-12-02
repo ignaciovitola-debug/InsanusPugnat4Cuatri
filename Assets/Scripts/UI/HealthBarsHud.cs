@@ -20,6 +20,7 @@ namespace GladiusAI
 
         private RectTransform safeRoot;
         private Rect lastSafeArea;
+        private Vector2Int lastScreenSize;
         private Bar playerBar;
         private Bar enemyBar;
         private GladiatorNPC player;
@@ -89,7 +90,7 @@ namespace GladiusAI
 
         private void Update()
         {
-            if (Screen.safeArea != lastSafeArea)
+            if (Screen.safeArea != lastSafeArea || Screen.width != lastScreenSize.x || Screen.height != lastScreenSize.y)
                 ApplySafeArea();
 
             float dt = Time.unscaledDeltaTime;
@@ -108,13 +109,18 @@ namespace GladiusAI
         }
 
         // Respeta las muescas y bordes redondeados del celular.
+        // La zona segura se recorta a la pantalla: en el Editor a veces informa la de otra resolucion
+        // (la del celular simulado) y la barra del rival quedaba afuera, a la derecha.
         private void ApplySafeArea()
         {
             lastSafeArea = Screen.safeArea;
+            lastScreenSize = new Vector2Int(Screen.width, Screen.height);
             if (Screen.width <= 0 || Screen.height <= 0) return;
 
-            safeRoot.anchorMin = new Vector2(lastSafeArea.xMin / Screen.width, lastSafeArea.yMin / Screen.height);
-            safeRoot.anchorMax = new Vector2(lastSafeArea.xMax / Screen.width, lastSafeArea.yMax / Screen.height);
+            var min = new Vector2(lastSafeArea.xMin / Screen.width, lastSafeArea.yMin / Screen.height);
+            var max = new Vector2(lastSafeArea.xMax / Screen.width, lastSafeArea.yMax / Screen.height);
+            safeRoot.anchorMin = new Vector2(Mathf.Clamp01(min.x), Mathf.Clamp01(min.y));
+            safeRoot.anchorMax = new Vector2(Mathf.Clamp01(max.x), Mathf.Clamp01(max.y));
             safeRoot.offsetMin = Vector2.zero;
             safeRoot.offsetMax = Vector2.zero;
         }

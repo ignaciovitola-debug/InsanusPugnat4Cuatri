@@ -10,5 +10,7 @@ namespace GladiusAI
         public List<GladiatorRosterEntry> slots;
         public int tutorialVersion;
         public bool arenaTutorialDone;
+        // Partidas viejas no lo traen: arranca en 0.
+        public int hardContractsWon;
     }
 }
