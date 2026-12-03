@@ -165,9 +165,15 @@ MonoBehaviour:
   minDamage: 10
   maxDamage: 20
   attackCooldown: 1.2
+  frenzySeconds: 3
+  frenzyMoveMultiplier: 1.6
+  frenzyAttackMultiplier: 0.55
+  frenzyTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+  guardSeconds: 2
   knockbackForce: 5
   staggerDuration: 0.4
   intentController: {fileID: 0}
+  moveInput: {fileID: -1246895598473198080, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   bodyRenderer: {fileID: 0}
   feedbackHeight: 2
   corpseLifetime: 2

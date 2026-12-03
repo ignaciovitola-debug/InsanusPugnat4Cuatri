@@ -72,9 +72,22 @@ namespace GladiusAI
                 if (buttonImage.sprite != null && buttonImage.type == Image.Type.Simple)
                 {
                     image.type = Image.Type.Filled;
-                    image.fillMethod = Image.FillMethod.Horizontal;
-                    image.fillOrigin = (int)Image.OriginHorizontal.Left;
                     image.fillAmount = 1f;
+
+                    // Botón redondo: la espera se ve como un reloj que se va vaciando.
+                    var size = ((RectTransform)transform).rect.size;
+                    bool round = size.x > 0f && Mathf.Abs(size.x - size.y) < size.x * 0.15f;
+                    if (round)
+                    {
+                        image.fillMethod = Image.FillMethod.Radial360;
+                        image.fillOrigin = (int)Image.Origin360.Top;
+                        image.fillClockwise = false;
+                    }
+                    else
+                    {
+                        image.fillMethod = Image.FillMethod.Horizontal;
+                        image.fillOrigin = (int)Image.OriginHorizontal.Left;
+                    }
                 }
             }
             overlayImage = image;

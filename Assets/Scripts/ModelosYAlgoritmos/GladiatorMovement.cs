@@ -69,6 +69,14 @@ namespace GladiusAI
             rb.AddForce(knockDir * knockbackForce, ForceMode.Impulse);
         }
 
+        // Movimiento manual (joystick): camina en esa direccion; strength 0-1 es cuanto se empujo el stick.
+        public void MoveInDirection(Vector3 dir, float strength)
+        {
+            dir.y = 0f;
+            if (dir.sqrMagnitude < 0.0001f) { Stop(); return; }
+            SetVelocity(dir.normalized * Mathf.Clamp01(strength));
+        }
+
         private void SetVelocity(Vector3 dir)
         {
             Vector3 vel = dir * (moveSpeed * SpeedMultiplier);

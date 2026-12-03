@@ -66,6 +66,13 @@ namespace GladiusAI
                 sprite.flipX = dx < 0f;
         }
 
+        // Mira hacia donde camina (dx > 0 = derecha). Lo usa el gladiador mientras se desplaza.
+        public void FaceDirection(float dx)
+        {
+            if (sprite == null || Mathf.Abs(dx) <= FacingDeadZone) return;
+            sprite.flipX = dx < 0f;
+        }
+
         // Ataque y daño son instantáneos: se disparan con un Trigger, que el Animator consume solo.
         public void PlayAttack() => SetTrigger(AttackParam);
 

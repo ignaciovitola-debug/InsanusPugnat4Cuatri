@@ -12,6 +12,7 @@ Shader "Insanus Pugnat/Sprite Estado"
         _StoneColor ("Color piedra", Color) = (0.72, 0.72, 0.74, 1)
         _Tint ("Tinte", Color) = (0.45, 1, 0.35, 1)
         _TintAmount ("Cantidad de tinte", Range(0, 1)) = 0
+        _FlipX ("Espejado (1 normal, -1 espejado)", Float) = 1
     }
 
     SubShader
@@ -39,7 +40,7 @@ Shader "Insanus Pugnat/Sprite Estado"
 
             struct Attributes
             {
-                float4 positionOS : POSITION;
+                float3 positionOS : POSITION;
                 float4 color : COLOR;
                 float2 uv : TEXCOORD0;
             };
@@ -60,12 +61,16 @@ Shader "Insanus Pugnat/Sprite Estado"
                 float4 _StoneColor;
                 float4 _Tint;
                 float _TintAmount;
+                float _FlipX;
             CBUFFER_END
 
             Varyings vert(Attributes v)
             {
-                Varyings o;
-                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                Varyings o = (Varyings)0;
+                // El SpriteRenderer espeja el sprite desde el shader (flipX), y este shader propio no lo recibe bien:
+                // el espejado lo pasa MonsterPowers con _FlipX (1 = normal, -1 = espejado). Las estatuas usan escala -1.
+                v.positionOS.x *= (_FlipX < 0 ? -1.0 : 1.0);
+                o.positionCS = TransformObjectToHClip(v.positionOS);
                 o.uv = v.uv;
                 o.color = v.color;
                 return o;

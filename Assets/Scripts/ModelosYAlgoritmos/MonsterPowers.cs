@@ -16,6 +16,7 @@ namespace GladiusAI
         private const string MaterialPath = "Effects/SpriteEstadoMat";
         private static readonly int PetrifyId = Shader.PropertyToID("_Petrify");
         private static readonly int TintAmountId = Shader.PropertyToID("_TintAmount");
+        private static readonly int FlipXId = Shader.PropertyToID("_FlipX");
 
         [Header("Petrificar")]
         [Tooltip("Segundos que tarda la piedra en subir de los pies a la cabeza.")]
@@ -91,6 +92,10 @@ namespace GladiusAI
 
             if (effectRunning)
             {
+                // El shader de estados no recibe el flipX del SpriteRenderer: se lo pasamos para que siga mirando al rival.
+                if (victimMaterial != null && victim.CharacterSprite != null)
+                    victimMaterial.SetFloat(FlipXId, victim.CharacterSprite.flipX ? -1f : 1f);
+
                 effectTime += Time.deltaTime;
                 if (power == MonsterPower.Petrificar) TickPetrify();
                 else TickPoison();

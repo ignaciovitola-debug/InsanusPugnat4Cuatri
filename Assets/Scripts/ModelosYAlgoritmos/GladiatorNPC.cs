@@ -56,6 +56,14 @@ namespace GladiusAI
         [Header("Consigna del jugador (solo en el gladiador del jugador)")]
         [SerializeField] private PlayerIntentController intentController;
 
+        [Header("Control con joystick (solo el gladiador del jugador)")]
+        [Tooltip("Accion de movimiento del Input System (Player/Move: joystick en pantalla, WASD y flechas). " +
+                 "Solo se usa si este gladiador recibe ordenes del jugador.")]
+        [SerializeField] private UnityEngine.InputSystem.InputActionReference moveInput;
+        private const float ManualDeadZone = 0.2f;
+        // Velocidad de costado a partir de la cual se da vuelta para mirar hacia donde camina.
+        private const float WalkFacingSpeed = 0.6f;
+
         [Header("Debug visual")]
         [SerializeField] private Renderer bodyRenderer;
 
@@ -116,7 +124,12 @@ namespace GladiusAI
         private int guardLevel;
         private bool frenzyTinted;
 
-        private void OnEnable() => All.Add(this);
+        private void OnEnable()
+        {
+            All.Add(this);
+            moveInput?.action?.Enable();
+        }
+
         private void OnDisable() => All.Remove(this);
 
         private void Awake()
@@ -273,6 +286,18 @@ namespace GladiusAI
 
         private void FixedUpdate() => movement.KeepInsideArena();
 
+        // El stick va en pantalla (x derecha, y arriba) y la camara mira de frente: arriba = hacia el fondo (+Z).
+        private bool TryManualMove()
+        {
+            if (moveInput == null || intentController == null || HasSurrendered) return false;
+
+            Vector2 stick = moveInput.action.ReadValue<Vector2>();
+            if (stick.sqrMagnitude < ManualDeadZone * ManualDeadZone) return false;
+
+            movement.MoveInDirection(new Vector3(stick.x, 0f, stick.y), stick.magnitude);
+            return true;
+        }
+
         private void TickBehaviour()
         {
             // Los tiempos de espera corren aunque el combate esté en pausa;
@@ -304,6 +329,10 @@ namespace GladiusAI
                 movement.Stop();
                 return;
             }
+
+            // Control hibrido: mientras el jugador mueve el joystick (o WASD), camina hacia donde apunta;
+            // al soltarlo, la IA sigue peleando sola como siempre.
+            if (TryManualMove()) return;
 
             Blackboard.Set("target", target);
             Blackboard.Set("self", this);
@@ -566,7 +595,14 @@ namespace GladiusAI
 
             animator.UpdateLocomotion(rb.linearVelocity);
             animator.SetGuarding(combat.IsDefending);
-            if (target != null)
+
+            // Caminando, mira hacia donde va (asi no camina de espaldas). Quieto, atacando, defendiendo o
+            // empujado por un golpe, mira al rival.
+            float vx = rb.linearVelocity.x;
+            bool walking = Mathf.Abs(vx) > WalkFacingSpeed && !combat.IsStunned && !combat.IsDefending;
+            if (walking)
+                animator.FaceDirection(vx);
+            else if (target != null)
                 animator.FaceTowards(transform.position, target.position);
         }
 

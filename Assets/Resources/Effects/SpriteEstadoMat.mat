@@ -29,6 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _FlipX: 1
     - _Petrify: 0
     - _PetrifyEdge: 0.03
     - _TintAmount: 0
