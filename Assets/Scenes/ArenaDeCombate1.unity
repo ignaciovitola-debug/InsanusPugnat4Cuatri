@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   layers: 060000000c000000
+  volumes: []
   fadeSeconds: 1.5
 --- !u!4 &41626481
 Transform:
@@ -1341,7 +1342,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -440, y: 115}
+  m_AnchoredPosition: {x: -400, y: 115}
   m_SizeDelta: {x: 185, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &184785118
@@ -2828,8 +2829,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 260, y: 0}
-  m_SizeDelta: {x: 480, y: 480}
+  m_AnchoredPosition: {x: 530, y: 0}
+  m_SizeDelta: {x: 370, y: 370}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &448304096
 MonoBehaviour:
@@ -14272,7 +14273,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7071131734703351568, guid: 75d2ff723556182499860da254a0811c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 270
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 7071131734703351568, guid: 75d2ff723556182499860da254a0811c, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -26771,8 +26772,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 120, y: -20}
-  m_SizeDelta: {x: -150, y: 60}
+  m_AnchoredPosition: {x: 260, y: -20}
+  m_SizeDelta: {x: -290, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1553552525
 MonoBehaviour:
@@ -27079,6 +27080,14 @@ MonoBehaviour:
     appearAgain: 1
     highlight: 1
     text: "Estas son las \xF3rdenes que puedes darle a tu equipo de gladiadores."
+  - expression: 2
+    talkWhileWriting: 1
+    appearAgain: 0
+    highlight: 5
+    text: Con el joystick de la izquierda puedes mover a tu gladiador por la arena.
+      Cuando lo sueltas, vuelve a pelear por su cuenta.
+  movementPracticeDistance: 3
+  movementPracticeHint: Mueve el joystick para caminar por la arena
   levelOutroDialogue:
   - expression: 2
     talkWhileWriting: 1
@@ -27662,7 +27671,7 @@ MonoBehaviour:
   - {fileID: 1306671656}
   - {fileID: 184785117}
   - {fileID: 247877352}
-  textBottomWhileHighlighting: 140
+  joystick: {fileID: 841445759}
   highlightColor: {r: 1, g: 0.82, b: 0.3, a: 1}
 --- !u!114 &1625854458
 MonoBehaviour:
@@ -28621,8 +28630,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 45, y: -17.5}
-  m_SizeDelta: {x: -150, y: -145}
+  m_AnchoredPosition: {x: 115, y: -10}
+  m_SizeDelta: {x: -290, y: -140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1757168621
 MonoBehaviour:
@@ -28675,8 +28684,8 @@ MonoBehaviour:
   m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 22
-  m_fontSizeMax: 42
+  m_fontSizeMin: 26
+  m_fontSizeMax: 40
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -29148,8 +29157,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 170, y: 30}
-  m_SizeDelta: {x: -460, y: 330}
+  m_AnchoredPosition: {x: -17.5, y: 30}
+  m_SizeDelta: {x: -985, y: 280}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1791046753
 MonoBehaviour:

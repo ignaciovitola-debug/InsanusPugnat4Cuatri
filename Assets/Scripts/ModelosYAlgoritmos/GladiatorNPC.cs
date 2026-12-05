@@ -94,6 +94,8 @@ namespace GladiusAI
         public float OrderCooldownRatio => combat != null ? combat.OrderCooldownRatio : 0f;
         public float CorpseLifetime => corpseLifetime;
         public bool CombatEnabled => combatEnabled;
+        // Solo el tutorial: deja caminar con el joystick antes de que arranque el combate.
+        public bool FreeWalk { get; set; }
 
         // Ralentizado por un poder (1 = normal). Frena el paso, los ataques y la animacion.
         public float SlowMultiplier { get; set; } = 1f;
@@ -328,7 +330,13 @@ namespace GladiusAI
                 ShowFrenzyTint(combat.IsFrenzied);
             }
 
-            if (!combatEnabled) return;
+            if (!combatEnabled)
+            {
+                // Practica de movimiento del tutorial: camina con el joystick aunque el combate no arranco.
+                if (FreeWalk && !IsDead && !TryManualMove())
+                    movement.Stop();
+                return;
+            }
 
             if (IsDead)
             {

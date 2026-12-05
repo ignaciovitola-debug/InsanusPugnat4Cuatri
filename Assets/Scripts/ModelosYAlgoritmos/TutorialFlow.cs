@@ -67,6 +67,35 @@ namespace GladiusAI
                 hintLabel.gameObject.SetActive(false);
         }
 
+        // Practica de movimiento: deja caminar con el joystick (resaltado) hasta que el gladiador
+        // recorra cierta distancia. Despues lo vuelve a dejar quieto esperando el combate.
+        public IEnumerator WaitForMovement(GladiatorNPC player, string hint, float distance)
+        {
+            if (player == null) yield break;
+
+            ShowHint(hint);
+            if (dialogue != null) dialogue.SetJoystickPrompt(true);
+            player.FreeWalk = true;
+
+            float walked = 0f;
+            Vector3 last = player.transform.position;
+            while (walked < distance && player != null)
+            {
+                yield return null;
+                Vector3 now = player.transform.position;
+                walked += Vector3.Distance(new Vector3(now.x, 0f, now.z), new Vector3(last.x, 0f, last.z));
+                last = now;
+            }
+
+            if (player != null)
+            {
+                player.FreeWalk = false;
+                player.SetCombatEnabled(false); // frena en seco, sin deslizarse
+            }
+            if (dialogue != null) dialogue.SetJoystickPrompt(false);
+            HideHint();
+        }
+
         // Frena el combate hasta que el jugador toque el boton pedido, que queda resaltado.
         public IEnumerator WaitForRequiredIntent(PlayerIntent required, string hint)
         {

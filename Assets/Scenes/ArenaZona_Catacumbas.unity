@@ -223,6 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   layers: 060000000c000000
+  volumes: []
   fadeSeconds: 1.5
 --- !u!4 &41626481
 Transform:
@@ -13604,7 +13605,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7071131734703351568, guid: 75d2ff723556182499860da254a0811c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 270
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 7071131734703351568, guid: 75d2ff723556182499860da254a0811c, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -25737,7 +25738,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -440, y: 115}
+  m_AnchoredPosition: {x: -400, y: 115}
   m_SizeDelta: {x: 185, y: 185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1423115560
@@ -27983,6 +27984,8 @@ MonoBehaviour:
   dialogue: {fileID: 0}
   orderButtons: []
   levelIntroDialogue: []
+  movementPracticeDistance: 0
+  movementPracticeHint: 
   levelOutroDialogue: []
   nextSceneAfterCombat: Ludus
   delayBeforeNextScene: 2.5

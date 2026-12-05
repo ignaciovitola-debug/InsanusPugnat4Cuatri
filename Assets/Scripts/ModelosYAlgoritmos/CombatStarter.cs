@@ -76,6 +76,11 @@ namespace GladiusAI
         [SerializeField] private GameObject[] orderButtons = new GameObject[0];
         [Tooltip("Lo que dice el instructor al entrar a la arena.")]
         [SerializeField] private DialogueLine[] levelIntroDialogue;
+        [Tooltip("Practica de movimiento despues del dialogo de entrada: metros que hay que caminar con el " +
+                 "joystick antes de seguir. 0 = sin practica.")]
+        [SerializeField] private float movementPracticeDistance;
+        [Tooltip("Cartel que se ve durante la practica de movimiento.")]
+        [TextArea] [SerializeField] private string movementPracticeHint;
         [Tooltip("Lo que dice el instructor al terminar el nivel sin morir.")]
         [SerializeField] private DialogueLine[] levelOutroDialogue;
 
@@ -439,6 +444,8 @@ namespace GladiusAI
             player?.SetCombatEnabled(false);
 
             yield return tutorial.PlayDialogue(levelIntroDialogue);
+            if (movementPracticeDistance > 0f && !contractMode)
+                yield return StartCoroutine(tutorial.WaitForMovement(player, movementPracticeHint, movementPracticeDistance));
             yield return StartCoroutine(RunCountdown(activateCombatAfter: false));
 
             for (int i = 0; i < waves.Length; i++)

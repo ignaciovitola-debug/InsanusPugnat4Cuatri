@@ -37,8 +37,8 @@ namespace GladiusAI
         [Header("Resaltado de botones de orden")]
         [Tooltip("En este orden: Atacá, Defiéndete, Ríndete.")]
         [SerializeField] private RectTransform[] orderButtons = new RectTransform[0];
-        [Tooltip("Altura del texto mientras se resaltan botones.")]
-        [SerializeField] private float textBottomWhileHighlighting = 140f;
+        [Tooltip("El joystick de movimiento (para el resaltado Joystick).")]
+        [SerializeField] private RectTransform joystick;
         [SerializeField] private Color highlightColor = new Color(1f, 0.82f, 0.3f);
 
         // Estado del mensaje actual
@@ -52,19 +52,10 @@ namespace GladiusAI
         private RectTransform promptedButton;
         private Canvas rootCanvas;
 
-        // Posiciones originales, para volver a ellas al terminar un resaltado.
-        private Vector2 continueHintRestPosition;
-        private Vector2 lineTextRestOffsetMin;
-
         public void OnPointerClick(PointerEventData eventData) => tapped = true;
 
-        private void Awake()
-        {
-            // Se guardan una sola vez; buscarlos en cada resaltado sería trabajo repetido.
-            rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
-            continueHintRestPosition = ContinueHintRect.anchoredPosition;
-            lineTextRestOffsetMin = lineText.rectTransform.offsetMin;
-        }
+        // Se busca una sola vez; buscarlo en cada resaltado sería trabajo repetido.
+        private void Awake() => rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
 
         // Muestra los mensajes en orden y termina cuando el jugador cierra el último.
         public IEnumerator Play(IReadOnlyList<DialogueLine> lines)
@@ -202,6 +193,14 @@ namespace GladiusAI
                 PulsingHighlight.Add(promptedButton, highlightColor);
         }
 
+        // Resalta el joystick mientras se espera que el jugador camine (fuera del diálogo, se puede usar).
+        public void SetJoystickPrompt(bool on)
+        {
+            if (joystick == null) return;
+            if (on) PulsingHighlight.Add(joystick, highlightColor);
+            else PulsingHighlight.Remove(joystick);
+        }
+
         // Resalta durante el diálogo: a cada botón se le agrega un Canvas propio con mayor orden de dibujo.
         // Ese Canvas no tiene GraphicRaycaster, así que el toque lo sigue recibiendo el diálogo.
         private void SetHighlight(DialogueHighlight highlight)
@@ -220,15 +219,7 @@ namespace GladiusAI
                 PulsingHighlight.Add(button, highlightColor);
             }
 
-            // Los botones resaltados se dibujan sobre la parte de abajo del cuadro.
-            // El texto se acomoda encima y 'Tocá para seguir' pasa arriba.
-            bool on = highlightedButtons.Count > 0;
-            lineText.rectTransform.offsetMin = on
-                ? new Vector2(lineTextRestOffsetMin.x, Mathf.Max(lineTextRestOffsetMin.y, textBottomWhileHighlighting))
-                : lineTextRestOffsetMin;
-            ContinueHintRect.anchoredPosition = on
-                ? new Vector2(continueHintRestPosition.x, panel.rect.height + 10f)
-                : continueHintRestPosition;
+            // El cuadro va entre el joystick y los botones, así que nada se tapa: no hay que acomodar el texto.
         }
 
         private void ClearHighlight()
@@ -261,6 +252,10 @@ namespace GladiusAI
                 case DialogueHighlight.SurrenderButton:
                     AddButton(PlayerIntent.Surrender, result);
                     break;
+                case DialogueHighlight.Joystick:
+                    if (joystick != null)
+                        result.Add(joystick);
+                    break;
             }
         }
 
@@ -285,8 +280,6 @@ namespace GladiusAI
         }
 
        
-
-        private RectTransform ContinueHintRect => (RectTransform)continueHint.transform;
 
         private void SetBoxVisible(bool visible)
         {

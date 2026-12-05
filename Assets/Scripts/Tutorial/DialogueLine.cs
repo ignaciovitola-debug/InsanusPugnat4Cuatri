@@ -23,6 +23,7 @@ namespace GladiusAI
         AttackButton,       // solo Atacá
         DefendButton,       // solo Defiéndete
         SurrenderButton,    // solo Ríndete
+        Joystick,           // el joystick de movimiento
     }
 
     // Un mensaje del instructor: qué cara pone, qué dice y qué resalta.
