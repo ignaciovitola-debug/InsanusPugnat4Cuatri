@@ -2314,7 +2314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3664525f61175eb4a8fb2d8c76952387, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layers: 0700000008000000
+  layers: 07000000080000000b000000
   fadeSeconds: 1.5
 --- !u!4 &352717872
 Transform:

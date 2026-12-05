@@ -22,12 +22,14 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 71842f363dac0794b9a8d82d2895e439, type: 3}
     volume: 0.85
     pitchRange: {x: 0.92, y: 1.08}
+    startAt: 0
   - id: 2
     clips:
     - {fileID: 8300000, guid: b986af8bab0902c4e97ae0928df0f8dc, type: 3}
     - {fileID: 8300000, guid: 6855df66cba255a42bc925c799981f76, type: 3}
     volume: 0.9
     pitchRange: {x: 0.95, y: 1.05}
+    startAt: 0
   - id: 3
     clips:
     - {fileID: 8300000, guid: a8a1e18f0ef91f84e9abce69c08550bd, type: 3}
@@ -35,17 +37,20 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ddddb4a63100e8344a80f8ee915575b3, type: 3}
     volume: 1
     pitchRange: {x: 0.97, y: 1.03}
+    startAt: 0
   - id: 4
     clips:
     - {fileID: 8300000, guid: a18b25cc83889314d92c18a9b8e429a9, type: 3}
     - {fileID: 8300000, guid: a25daaab0aac5024889434c59b531e37, type: 3}
     volume: 0.9
     pitchRange: {x: 1, y: 1}
+    startAt: 0
   - id: 5
     clips:
     - {fileID: 8300000, guid: 85beb1ab41595b54d8b7600c7ae1a1a8, type: 3}
     volume: 0.9
     pitchRange: {x: 1, y: 1}
+    startAt: 0
   - id: 6
     clips:
     - {fileID: 8300000, guid: 156a8b59c3074d84389f423cd26bbaec, type: 3}
@@ -53,12 +58,14 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 915a20cdb9c93bd489d392cf7fcb43d4, type: 3}
     volume: 0.45
     pitchRange: {x: 1, y: 1}
+    startAt: 0
   - id: 7
     clips:
     - {fileID: 8300000, guid: 0d7062350fd1a554ea928112c72a42c9, type: 3}
     - {fileID: 8300000, guid: 5c4619606e8b1e140b9ff6461dae87a5, type: 3}
     volume: 0.6
     pitchRange: {x: 1, y: 1}
+    startAt: 0
   - id: 8
     clips:
     - {fileID: 8300000, guid: 241512362aec24c40a5d0496aff52d24, type: 3}
@@ -66,3 +73,34 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a2ae9af76ead3c24d92939c95ec05ea5, type: 3}
     volume: 0.25
     pitchRange: {x: 1, y: 1}
+    startAt: 0
+  - id: 9
+    clips:
+    - {fileID: 8300000, guid: f2866ad91d641f24abaab59c6afd2ca8, type: 3}
+    volume: 0.85
+    pitchRange: {x: 0.92, y: 1.08}
+    startAt: 0
+  - id: 10
+    clips:
+    - {fileID: 8300000, guid: 636815822f17ea74bb2fc821f3f89517, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    startAt: 4
+  - id: 11
+    clips:
+    - {fileID: 8300000, guid: 623418087fe5aa04ba1f04faf4d20742, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    startAt: 0
+  - id: 12
+    clips:
+    - {fileID: 8300000, guid: ed13ad9627dc35a47a85187f0c7e26e9, type: 3}
+    volume: 0.63
+    pitchRange: {x: 1, y: 1}
+    startAt: 0
+  - id: 13
+    clips:
+    - {fileID: 8300000, guid: e87d1b5099f164a4598a7e0fa5346ebf, type: 3}
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    startAt: 0

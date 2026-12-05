@@ -17,6 +17,8 @@ namespace GladiusAI
             [Range(0f, 1f)] public float volume = 1f;
             [Tooltip("Variación aleatoria de tono (1 = original).")]
             public Vector2 pitchRange = new Vector2(0.95f, 1.05f);
+            [Tooltip("Solo fondos y musica: segundos que se saltean al empezar (para no arrancar con silencio).")]
+            public float startAt;
 
             public AudioClip PickClip()
                 => clips == null || clips.Length == 0 ? null : clips[Random.Range(0, clips.Length)];

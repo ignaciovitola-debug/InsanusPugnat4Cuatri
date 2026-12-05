@@ -309,7 +309,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3664525f61175eb4a8fb2d8c76952387, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layers: 06000000
+  layers: 060000000c000000
   fadeSeconds: 1.5
 --- !u!4 &41626481
 Transform:
@@ -1316,6 +1316,7 @@ GameObject:
   - component: {fileID: 184785119}
   - component: {fileID: 184785118}
   - component: {fileID: 184785121}
+  - component: {fileID: 184785122}
   m_Layer: 5
   m_Name: Defendete!
   m_TagString: Untagged
@@ -1451,6 +1452,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   intentController: {fileID: 1315930525}
   cooldownOverlayColor: {r: 0, g: 0, b: 0, a: 0.75}
+--- !u!114 &184785122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184785116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa2b448a6bdaf443a62fe2cdd1fff2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &185150018
 GameObject:
   m_ObjectHideFlags: 0
@@ -1743,6 +1756,7 @@ GameObject:
   - component: {fileID: 247877355}
   - component: {fileID: 247877354}
   - component: {fileID: 247877353}
+  - component: {fileID: 247877356}
   m_Layer: 5
   m_Name: Rendite!
   m_TagString: Untagged
@@ -1864,6 +1878,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 247877351}
   m_CullTransparentMesh: 1
+--- !u!114 &247877356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247877351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa2b448a6bdaf443a62fe2cdd1fff2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &256099840
 GameObject:
   m_ObjectHideFlags: 0
@@ -14267,13 +14293,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5403432954417013831, guid: 75d2ff723556182499860da254a0811c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 841445761}
   m_SourcePrefab: {fileID: 100100000, guid: 75d2ff723556182499860da254a0811c, type: 3}
 --- !u!224 &841445759 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7071131734703351568, guid: 75d2ff723556182499860da254a0811c, type: 3}
   m_PrefabInstance: {fileID: 841445758}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &841445760 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5403432954417013831, guid: 75d2ff723556182499860da254a0811c, type: 3}
+  m_PrefabInstance: {fileID: 841445758}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &841445761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 841445760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa2b448a6bdaf443a62fe2cdd1fff2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &895575156
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26055,6 +26101,7 @@ GameObject:
   - component: {fileID: 1306671658}
   - component: {fileID: 1306671657}
   - component: {fileID: 1306671660}
+  - component: {fileID: 1306671661}
   m_Layer: 5
   m_Name: Ataca!
   m_TagString: Untagged
@@ -26190,6 +26237,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   intentController: {fileID: 1315930525}
   cooldownOverlayColor: {r: 0, g: 0, b: 0, a: 0.75}
+--- !u!114 &1306671661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306671655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa2b448a6bdaf443a62fe2cdd1fff2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1315930524
 GameObject:
   m_ObjectHideFlags: 0
@@ -28003,6 +28062,7 @@ GameObject:
   - component: {fileID: 1706183157}
   - component: {fileID: 1706183156}
   - component: {fileID: 1706183155}
+  - component: {fileID: 1706183159}
   m_Layer: 0
   m_Name: Boton_Pausa
   m_TagString: Untagged
@@ -28144,6 +28204,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1706183153}
   m_CullTransparentMesh: 1
+--- !u!114 &1706183159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706183153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa2b448a6bdaf443a62fe2cdd1fff2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1709492487
 PrefabInstance:
   m_ObjectHideFlags: 0

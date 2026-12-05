@@ -59,10 +59,14 @@ namespace GladiusAI
             if (config.HasKey("rushCostPerMinute")) RemoteTuning.SetRushCostPerMinute(config.GetInt("rushCostPerMinute"));
             if (config.HasKey("rewardMultiplier")) RemoteTuning.SetRewardMultiplier(config.GetFloat("rewardMultiplier"));
             if (config.HasKey("outlineEnabled")) RemoteTuning.SetOutlineEnabled(config.GetBool("outlineEnabled"));
+            if (config.HasKey("BonusLifeGladiator")) RemoteTuning.SetBonusVidaGladiador(config.GetInt("BonusLifeGladiator"));
+            if (config.HasKey("BonusHardContracts")) RemoteTuning.SetBonusContratosDificiles(config.GetInt("BonusHardContracts"));
+            if (config.HasKey("BonusDamageGladiator")) RemoteTuning.SetBonusDanioGladiador(config.GetInt("BonusDamageGladiator"));
 
             Debug.Log($"[RemoteConfig] Valores aplicados: energia max {RemoteTuning.MaxEnergy}, " +
                       $"minutos por punto {RemoteTuning.MinutesPerEnergy}, apurar {RemoteTuning.RushCostPerMinute}/min, " +
-                      $"premio x{RemoteTuning.RewardMultiplier}, contorno {RemoteTuning.OutlineEnabled}");
+                                           $"premio x{RemoteTuning.RewardMultiplier}, contorno {RemoteTuning.OutlineEnabled}, " +
+                      $"bonus vida {RemoteTuning.BonusVidaGladiador}");
             EventManager.Raise(new RemoteConfigLoadedEvent());
         }
     }

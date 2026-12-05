@@ -9,7 +9,11 @@ namespace GladiusAI
         private readonly float attackCooldown;
         private readonly float staggerDuration;
 
-        private const float OrderCooldown = 2.5f;
+        // Espera compartida entre ordenes: la que se da primero bloquea a las dos.
+        // Dura distinto segun cual se dio (la pone GladiatorNPC desde el Inspector).
+        public float AttackOrderCooldown { get; set; } = 1f;
+        public float DefendOrderCooldown { get; set; } = 1.25f;
+        private float lastOrderCooldown = 1f;
 
         private float attackTimer;
         private float stunTimer;
@@ -26,7 +30,7 @@ namespace GladiusAI
         public bool CanReceiveOrder => orderCooldownTimer <= 0f;
 
         // 1 recien dada la orden, 0 cuando ya se puede dar otra. Lo usan los botones para mostrar la espera.
-        public float OrderCooldownRatio => orderCooldownTimer > 0f ? orderCooldownTimer / OrderCooldown : 0f;
+        public float OrderCooldownRatio => orderCooldownTimer > 0f ? orderCooldownTimer / Mathf.Max(0.01f, lastOrderCooldown) : 0f;
 
         public GladiatorCombat(float minDamage, float maxDamage, float attackCooldown,
             float staggerDuration)
@@ -66,7 +70,7 @@ namespace GladiusAI
         public bool TryRedoubleAttack(float frenzySeconds, float cooldownMultiplier)
         {
             if (orderCooldownTimer > 0f) return false;
-            orderCooldownTimer = OrderCooldown;
+            StartOrderCooldown(AttackOrderCooldown);
             attackTimer = 0f;
             frenzyTimer = frenzySeconds;
             frenzyCooldownMultiplier = cooldownMultiplier;
@@ -77,9 +81,15 @@ namespace GladiusAI
         public bool TryDefend(float duration)
         {
             if (orderCooldownTimer > 0f) return false;
-            orderCooldownTimer = OrderCooldown;
+            StartOrderCooldown(DefendOrderCooldown);
             defendTimer = duration;
             return true;
+        }
+
+        private void StartOrderCooldown(float seconds)
+        {
+            lastOrderCooldown = seconds;
+            orderCooldownTimer = seconds;
         }
     }
 }

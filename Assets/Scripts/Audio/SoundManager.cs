@@ -55,10 +55,14 @@ namespace GladiusAI
             => PlayAmbience(DefaultFadeSeconds, layers);
 
         public static void PlayAmbience(float fadeSeconds, params SoundId[] layers)
+            => PlayAmbience(fadeSeconds, layers, null);
+
+        // volumeScales (opcional, uno por capa): multiplica el volumen de la SoundLibrary solo en este fondo.
+        public static void PlayAmbience(float fadeSeconds, SoundId[] layers, float[] volumeScales)
         {
             var manager = Instance;
             if (manager != null)
-                manager.CrossfadeAmbience(layers ?? System.Array.Empty<SoundId>(), fadeSeconds);
+                manager.CrossfadeAmbience(layers ?? System.Array.Empty<SoundId>(), fadeSeconds, volumeScales);
         }
 
         public static void StopAmbience(float fadeSeconds = DefaultFadeSeconds)
@@ -144,7 +148,7 @@ namespace GladiusAI
 
         //  Ambiente
 
-        private void CrossfadeAmbience(SoundId[] layers, float fadeSeconds)
+        private void CrossfadeAmbience(SoundId[] layers, float fadeSeconds, float[] volumeScales = null)
         {
             if (IsCurrentAmbience(layers)) return;
             currentAmbience = (SoundId[])layers.Clone();
@@ -161,9 +165,9 @@ namespace GladiusAI
                 fades.Add(new VolumeFade { Source = source, From = source.volume, To = 0f });
 
             // Las capas nuevas arrancan en volumen 0 y suben hasta el de la SoundLibrary.
-            foreach (var id in layers)
+            for (int i = 0; i < layers.Length; i++)
             {
-                if (!TryGetEntry(id, out var entry)) continue;
+                if (!TryGetEntry(layers[i], out var entry)) continue;
 
                 var clip = entry.PickClip();
                 if (clip == null) continue;
@@ -173,10 +177,14 @@ namespace GladiusAI
                 source.pitch = 1f;
                 source.volume = 0f;
                 source.Play();
+                if (entry.startAt > 0f)
+                    source.time = Mathf.Min(entry.startAt, clip.length - 0.1f);
 
+                float scale = volumeScales != null && i < volumeScales.Length ? volumeScales[i] : 1f;
+                float baseVolume = entry.volume * scale;
                 ambienceLayers.Add(source);
-                ambienceBaseVolume[source] = entry.volume;
-                fades.Add(new VolumeFade { Source = source, From = 0f, To = entry.volume * GameSettings.Music });
+                ambienceBaseVolume[source] = baseVolume;
+                fades.Add(new VolumeFade { Source = source, From = 0f, To = baseVolume * GameSettings.Music });
             }
 
             ambienceFade = StartCoroutine(RunFades(fadeSeconds));

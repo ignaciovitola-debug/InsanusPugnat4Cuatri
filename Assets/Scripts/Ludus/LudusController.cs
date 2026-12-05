@@ -143,7 +143,7 @@ namespace GladiusAI
                 string name = entry.level > 0 ? $"{entry.label} (Nv {entry.level})" : entry.label;
                 if (!unlocked) slotLabels[i].text = $"{entry.label}\n¿ ? ?";
                 else if (training) slotLabels[i].text = $"{name}\nEntrenando {Training.TimeText()}";
-                else slotLabels[i].text = $"{name}\nHP {entry.maxHP:F0}";
+                else slotLabels[i].text = $"{name}\nHP {entry.maxHP + RemoteTuning.BonusVidaGladiador:F0}";
             }
         }
 

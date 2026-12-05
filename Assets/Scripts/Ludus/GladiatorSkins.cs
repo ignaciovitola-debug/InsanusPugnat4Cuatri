@@ -100,6 +100,13 @@ namespace GladiusAI
             return Instance.monsters[monster].power;
         }
 
+        // Grupo del monstruo de ese indice ("Minotauro", "Gorgona"...); si es un gladiador, null.
+        public static string MonsterGroup(int index)
+        {
+            int monster = index - Count;
+            return Instance != null && monster >= 0 && monster < MonsterCount ? Instance.monsters[monster].group : null;
+        }
+
         // Nombre para mostrar si el indice es de un monstruo; si es un gladiador, null.
         public static string MonsterName(int index)
         {

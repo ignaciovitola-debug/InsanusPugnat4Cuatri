@@ -11,6 +11,9 @@ namespace GladiusAI
         private static int? rushCostPerMinute;
         private static float? rewardMultiplier;
         private static bool outlineEnabled = true;
+        private static int? bonusVidaGladiador;
+        private static int? bonusContratosDificiles;
+        private static int? bonusDanioGladiador;
 
         private static EconomyConfig Config => EconomyConfig.Instance;
 
@@ -18,11 +21,17 @@ namespace GladiusAI
         public static float MinutesPerEnergy => minutesPerEnergy ?? Config.minutesPerEnergy;
         public static int RushCostPerMinute => rushCostPerMinute ?? Config.rushCostPerMinute;
         public static float RewardMultiplier => rewardMultiplier ?? 1f;
+        public static int BonusVidaGladiador => bonusVidaGladiador ?? 0;
+        public static int BonusContratosDificiles => bonusContratosDificiles ?? 0;
+        public static int BonusDanioGladiador => bonusDanioGladiador ?? 0;
         public static bool OutlineEnabled => outlineEnabled;
 
         // Cada setter limita el valor a un rango sano, por si el panel manda algo raro.
         public static void SetMaxEnergy(int value) => maxEnergy = Mathf.Clamp(value, 1, 20);
         public static void SetMinutesPerEnergy(float value) => minutesPerEnergy = Mathf.Clamp(value, 0.1f, 120f);
+        public static void SetBonusVidaGladiador(int value) => bonusVidaGladiador = Mathf.Clamp(value, 0, 500);
+        public static void SetBonusContratosDificiles(int value) => bonusContratosDificiles = Mathf.Clamp(value, 0, 50);
+        public static void SetBonusDanioGladiador(int value) => bonusDanioGladiador = Mathf.Clamp(value, 0, 100);
         public static void SetRushCostPerMinute(int value) => rushCostPerMinute = Mathf.Clamp(value, 0, 100);
         public static void SetRewardMultiplier(float value) => rewardMultiplier = Mathf.Clamp(value, 0f, 5f);
 
@@ -37,6 +46,9 @@ namespace GladiusAI
         {
             maxEnergy = null;
             minutesPerEnergy = null;
+            bonusVidaGladiador = null;
+            bonusContratosDificiles = null;
+            bonusDanioGladiador = null;
             rushCostPerMinute = null;
             rewardMultiplier = null;
             outlineEnabled = true;

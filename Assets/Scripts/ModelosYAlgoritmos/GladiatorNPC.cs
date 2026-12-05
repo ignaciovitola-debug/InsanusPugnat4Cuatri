@@ -61,6 +61,12 @@ namespace GladiusAI
                  "Solo se usa si este gladiador recibe ordenes del jugador.")]
         [SerializeField] private UnityEngine.InputSystem.InputActionReference moveInput;
         private const float ManualDeadZone = 0.2f;
+
+        [Header("Espera de los botones (compartida: el que se toca bloquea a los dos)")]
+        [Tooltip("Segundos que hay que esperar despues de tocar Ataca.")]
+        [SerializeField] private float attackOrderCooldown = 1f;
+        [Tooltip("Segundos que hay que esperar despues de tocar Defiendete.")]
+        [SerializeField] private float defendOrderCooldown = 1.25f;
         // Velocidad de costado a partir de la cual se da vuelta para mirar hacia donde camina.
         private const float WalkFacingSpeed = 0.6f;
 
@@ -168,7 +174,11 @@ namespace GladiusAI
                 avoidCastDistance, avoidRadius, obstacleLayer, knockbackForce);
 
             combat = new GladiatorCombat(minDamage, maxDamage, attackCooldown,
-                staggerDuration);
+                staggerDuration)
+            {
+                AttackOrderCooldown = attackOrderCooldown,
+                DefendOrderCooldown = defendOrderCooldown,
+            };
 
             intentHandler = new GladiatorIntentHandler(intentController);
         }
@@ -293,6 +303,13 @@ namespace GladiusAI
 
             Vector2 stick = moveInput.action.ReadValue<Vector2>();
             if (stick.sqrMagnitude < ManualDeadZone * ManualDeadZone) return false;
+
+            // Bloqueando con el escudo no se puede caminar: se queda plantado hasta que termina la guardia.
+            if (combat.IsDefending)
+            {
+                movement.Stop();
+                return true;
+            }
 
             movement.MoveInDirection(new Vector3(stick.x, 0f, stick.y), stick.magnitude);
             return true;
@@ -558,9 +575,15 @@ namespace GladiusAI
                 return;
             }
 
-            SoundManager.Play(SoundId.SwordHit);
+            SoundManager.Play(HitSoundFrom(attacker));
             Flinch(attackerPosition);
         }
+
+        // Las gorgonas pegan con latigo: su golpe suena distinto al de una espada.
+        private static SoundId HitSoundFrom(GladiatorNPC attacker)
+            => attacker != null && GladiatorSkins.MonsterGroup(attacker.SkinIndex) == "Gorgona"
+                ? SoundId.LatigoGorgona
+                : SoundId.SwordHit;
 
         // Daño de veneno: baja la vida sin empujón ni animación de golpe (no es un espadazo).
         // El escudo no lo para. Si lo mata, el árbol de comportamiento se encarga de la muerte como siempre.

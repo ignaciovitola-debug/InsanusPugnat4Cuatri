@@ -11,7 +11,7 @@ namespace GladiusAI
         {
             var pending = new List<string>();
 
-            int won = GladiatorRoster.HardContractsWon;
+            int won = GladiatorRoster.HardContractsWon + RemoteTuning.BonusContratosDificiles;
             if (won < boss.hardContractsRequired)
                 pending.Add($"Difíciles ganados {won}/{boss.hardContractsRequired}");
 

@@ -210,7 +210,7 @@ namespace GladiusAI
             player = factory.Create(GladiatorKind.Player, spawnPicker.Pick(playerSpawnPoint), Quaternion.identity);
             if (player != null)
             {
-                player.ConfigureStats(selected.maxHP, selected.minDamage, selected.maxDamage, selected.attackCooldown);
+                player.ConfigureStats(selected.maxHP + RemoteTuning.BonusVidaGladiador, selected.minDamage + RemoteTuning.BonusDanioGladiador, selected.maxDamage + RemoteTuning.BonusDanioGladiador, selected.attackCooldown);
                 player.ApplySkin(selected.skin);
             }
 
@@ -432,7 +432,7 @@ namespace GladiusAI
             if (contractMode)
             {
                 var selected = GladiatorRoster.GetSelected();
-                player?.ConfigureStats(selected.maxHP, selected.minDamage, selected.maxDamage, selected.attackCooldown);
+                player?.ConfigureStats(selected.maxHP + RemoteTuning.BonusVidaGladiador, selected.minDamage + RemoteTuning.BonusDanioGladiador, selected.maxDamage + RemoteTuning.BonusDanioGladiador, selected.attackCooldown);
                 player?.SetGuardLevel(selected.guardLevel);
             }
             player?.SetIntentController(intentController);
